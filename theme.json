@@ -1,0 +1,8 @@
+{
+  "id": "e56a9c81-b784-4a58-a80d-091e71586e26",
+  "name": "Hidden Address Bar",
+  "description": "Hide the sidebar address bar and keep the navigation buttons in place.",
+  "author": "be1ski",
+  "version": "1.0.0",
+  "preferences": "preferences.json"
+}

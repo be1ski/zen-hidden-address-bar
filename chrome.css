@@ -1,0 +1,36 @@
+/* In Single toolbar, Zen puts navigation buttons and the address in separate rows. */
+:root[zen-single-toolbar="true"]:not([customizing], [zen-little-window], [inDOMFullscreen="true"]) {
+  @media -moz-pref("mod.sidebar-address-bar.show-on-hover") {
+    #navigator-toolbox:has(#zen-sidebar-top-buttons:hover, #nav-bar:hover) #nav-bar {
+      --sidebar-address-bar-idle-height: var(--zen-toolbar-height);
+    }
+
+    #zen-sidebar-top-buttons {
+      position: relative;
+    }
+
+    /* Bridge the stock bottom margin only while open, without moving the buttons. */
+    #navigator-toolbox:has(#zen-sidebar-top-buttons:hover, #nav-bar:hover) #zen-sidebar-top-buttons::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: calc(var(--zen-toolbox-padding) / 2);
+    }
+  }
+
+  /* Collapse the idle row without removing the keyboard focus target. */
+  #navigator-toolbox #nav-bar:not(:focus-within, :has(#urlbar[focused], #urlbar[open], #urlbar[breakout-extend], [open="true"], [panelopen])) {
+    min-height: 0 !important;
+    max-height: var(--sidebar-address-bar-idle-height, 0px) !important;
+    overflow: clip !important;
+  }
+
+  /* Zen's floating search panel leaves a placeholder in the sidebar. */
+  #navigator-toolbox #nav-bar:has(#urlbar[zen-floating-urlbar="true"]) {
+    min-height: 0 !important;
+    max-height: 0 !important;
+    overflow: clip !important;
+  }
+}
